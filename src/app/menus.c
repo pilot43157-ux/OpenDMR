@@ -132,8 +132,8 @@ static const ui_bit_t auto_night = {
 
 static const ui_bit_t leds = {
     .word = &settings.bitfield_options,
-    .mask = SETTINGS_BIT_ALL_LEDS_DISABLED,
-    .inverted = true,
+    .mask = SETTINGS_BIT_DMR_BCLO_ENABLED,
+    .inverted = false,
 };
 
 // "+hh:mm" from UTC (menuDisplayOptions.c)
