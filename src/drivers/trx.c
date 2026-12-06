@@ -204,7 +204,11 @@ void trx_transmit_prepare(void)
 }
 
 void trx_transmit(bool wide)
-{
+{if (dmr && (settings.bitfield_options & SETTINGS_BIT_DMR_BCLO_ENABLED)) {
+    uint8_t signal_level = 0, noise_level = 0;
+    drv->read_signal(&signal_level, &noise_level);
+    if (signal_level > 30) { drv->idle(); drv->rx_on(); return; }
+}
     drv->idle();
     drv->set_bandwidth(bandwidth(wide));
     drv->tx_on();
