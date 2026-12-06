@@ -1,0 +1,27 @@
+name: Build OpenDMR Firmware
+
+on:
+  workflow_dispatch: # Запуск вручную по кнопке
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачивание вашего измененного кода
+        uses: actions/checkout@v4
+
+      - name: Установка компилятора ARM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi make
+
+      - name: Поиск папки сборки и компиляция
+        run: |
+          if [ -d "firmware" ]; then cd firmware; fi
+          make
+
+      - name: Упаковка всех собранных файлов прошивки (.bin)
+        uses: actions/upload-artifact@v4
+        with:
+          name: opendmr-compiled-firmware
+          path: "**/*.bin"
